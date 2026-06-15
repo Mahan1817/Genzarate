@@ -8,23 +8,20 @@ This test plan covers end-to-end automated testing of the
 Genzarate web application. The goal is to verify all major
 user flows including both positive and negative scenarios.
 
-
 SCOPE
 
 In Scope:
 
-
 User registration (happy path and validation)
 User login (valid and invalid scenarios)
 User logout
+Forgot password (recovery code flow)
 Dashboard navigation
 Survey completion
 Feedback submission
 Individual page navigation
 
-
 Out of Scope:
-
 
 API / backend testing
 Performance testing
@@ -32,32 +29,23 @@ Mobile testing
 Admin panel
 Cross-browser testing (Chromium only)
 
-
 TEST ENVIRONMENT
-
-
 
 Application URL  : https://testgenzarate.aigeeks.dev
 Browser          : Chromium
 Operating System : Windows
 Credentials      : Stored in .env file (not committed to GitHub)
 
-
 TOOLS USED
 
-
-
-Playwright   - Browser automation and test runner
-TypeScript   - Test authoring language
-dotenv       - Environment variable management
-HTML Reporter- Viewing test results
-VS Code      - Code editor
-GitHub       - Version control
-
-
+Playwright    - Browser automation and test runner
+TypeScript    - Test authoring language
+dotenv        - Environment variable management
+HTML Reporter - Viewing test results
+VS Code       - Code editor
+GitHub        - Version control
 
 TEST APPROACH
-
 
 Page Object Model (POM) — each page has its own class in
 the pages/ folder with locators and actions
@@ -75,7 +63,6 @@ scenarios covered alongside happy path
 
 
 TEST CASES
-
 
 --- MODULE 1: AUTHENTICATION ---
 
@@ -305,10 +292,51 @@ Steps  : 1. Login
 2. Click Settings nav link
 Expected: URL matches /settings
 
+--- MODULE 7: FORGOT PASSWORD ---
+
+TC-27  Reset Password Using Recovery Code
+File   : tests/forgotPassword.spec.ts
+Type   : Positive
+Steps  : 1. Navigate to /login
+2. Click Forgot Password?
+3. Click Forgot Password
+4. Enter registered email address
+5. Click Send OTP
+6. Switch to Recovery Code option
+7. Enter valid username
+8. Enter valid recovery code
+9. Click Verify
+10. Enter new password
+11. Confirm new password
+12. Click Reset Password
+13. Login using the new password
+Expected: Password reset successfully, user redirected
+to /dashboard with new password
+
+TC-28  Invalid Recovery Code
+File   : tests/forgotPassword.spec.ts
+Type   : Negative
+Steps  : 1. Navigate to Forgot Password
+2. Select Recovery Code option
+3. Enter valid username
+4. Enter invalid recovery code
+5. Click Verify
+Expected: Verification fails, error message displayed,
+user remains on recovery verification page
+
+TC-29  Empty Recovery Code
+File   : tests/forgotPassword.spec.ts
+Type   : Negative
+Steps  : 1. Navigate to Forgot Password
+2. Select Recovery Code option
+3. Enter username
+4. Leave recovery code empty
+5. Click Verify
+Expected: Validation message displayed, Verify button
+disabled or verification blocked
 
 
 TEST SUMMARY
-
 
 Module                Total    Positive    Negative
 Authentication          7          2           5
@@ -317,21 +345,21 @@ Dashboard Navigation    6          6           0
 Earn More / Survey      1          1           0
 Feedback                1          1           0
 Individual Pages        4          4           0
-TOTAL                  26         15          11
-
-
+Forgot Password         3          1           2
+TOTAL                  29         16          13
 
 ENTRY CRITERIA
 
 Application accessible at the test URL
 Valid credentials available in .env
+Valid recovery codes available for forgot password tests
 Dependencies installed via npm install
 Playwright browsers installed via npx playwright install
 
 
 EXIT CRITERIA
 
-All 26 test cases executed
+All 29 test cases executed
 All positive tests passing with 0 failures
 Negative tests asserting correct validation behaviour
 HTML report reviewed after the run
