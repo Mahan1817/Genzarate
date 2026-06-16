@@ -8,7 +8,7 @@ import {
     recoveryData
 } from '../fixtures/testData';
 
-test('Reset Password Using Recovery Code', async ({ page }) => {
+test('Reset Password Using OTP', async ({ page }) => {
 
     const login = new LoginPage(page);
     const forgotPassword = new ForgotPasswordPage(page);
@@ -21,12 +21,8 @@ test('Reset Password Using Recovery Code', async ({ page }) => {
         recoveryData.email
     );
 
-    await forgotPassword.switchToRecoveryCode();
-
-    await forgotPassword.verifyRecoveryCode(
-        validUser.username,
-        recoveryData.code
-    );
+    // Enter OTP manually from email
+    await forgotPassword.waitForOTPVerification();
 
     await forgotPassword.resetPassword(
         recoveryData.newPassword
@@ -37,7 +33,108 @@ test('Reset Password Using Recovery Code', async ({ page }) => {
         recoveryData.newPassword
     );
 
-    await expect(page).toHaveURL(
-        /dashboard/i
+    await expect(page).toHaveURL(/dashboard/i);
+});
+
+test('Forgot Password - Empty Email', async ({ page }) => {
+
+    const login = new LoginPage(page);
+
+    await login.goto();
+
+    await page.getByRole('button', {
+        name: 'Forgot Password?'
+    }).click();
+
+    await page.getByRole('button', {
+        name: 'Forgot Password'
+    }).click();
+
+    const sendOtpBtn = page.getByRole('button', {
+        name: 'Send OTP'
+    });
+
+    await sendOtpBtn.click();
+
+    await expect(
+        page.getByText(/required|enter.*email|email.*required/i)
+    ).toBeVisible();
+});
+
+test('Forgot Password - Invalid Email Format', async ({ page }) => {
+
+    const login = new LoginPage(page);
+
+    await login.goto();
+
+    await page.getByRole('button', {
+        name: 'Forgot Password?'
+    }).click();
+
+    await page.getByRole('button', {
+        name: 'Forgot Password'
+    }).click();
+
+    await page.getByRole('textbox', {
+        name: 'Enter your email'
+    }).fill('notanemail');
+
+    await page.getByRole('button', {
+        name: 'Send OTP'
+    }).click();
+
+    await expect(
+        page.getByText(/invalid|valid email/i)
+    ).toBeVisible();
+});
+
+test('Forgot Password - Unregistered Email', async ({ page }) => {
+
+    const login = new LoginPage(page);
+    const forgotPassword = new ForgotPasswordPage(page);
+
+    await login.goto();
+
+    await forgotPassword.openForgotPassword();
+
+    await forgotPassword.sendOTP(
+        'unregistered_test_99999@example.com'
     );
+
+    await expect(
+        page.getByText(/not found|not registered|no account/i)
+    ).toBeVisible();
+});
+
+test('Forgot Password - Password Mismatch on Reset', async ({ page }) => {
+
+    const login = new LoginPage(page);
+    const forgotPassword = new ForgotPasswordPage(page);
+
+    await login.goto();
+
+    await forgotPassword.openForgotPassword();
+
+    await forgotPassword.sendOTP(
+        recoveryData.email
+    );
+
+    await forgotPassword.waitForOTPVerification();
+
+    await page.getByRole('textbox', {
+        name: 'New password',
+        exact: true
+    }).fill('NewPass@123');
+
+    await page.getByRole('textbox', {
+        name: 'Confirm new password'
+    }).fill('DifferentPass@999');
+
+    await page.getByRole('button', {
+        name: 'Reset Password'
+    }).click();
+
+    await expect(
+        page.getByText(/password.*match|do not match|mismatch/i)
+    ).toBeVisible();
 });
