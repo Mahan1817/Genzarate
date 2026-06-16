@@ -41,7 +41,7 @@ export class GuardianLoginPage {
         );
 
         await this.page.waitForURL(
-            /dashboard/i,
+            /guardian\/childprofile/i,
             {
                 timeout: 300000 // 5 minutes
             }

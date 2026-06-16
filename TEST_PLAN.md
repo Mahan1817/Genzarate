@@ -359,7 +359,7 @@ Playwright browsers installed via npx playwright install
 
 EXIT CRITERIA
 
-All 29 test cases executed
+All 31 test cases executed
 All positive tests passing with 0 failures
 Negative tests asserting correct validation behaviour
 HTML report reviewed after the run

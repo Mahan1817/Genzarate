@@ -6,20 +6,12 @@ test('Guardian Login via Magic Link', async ({ page }) => {
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
-
     await guardian.selectGuardianAccount();
-
-    await guardian.enterEmail(
-        process.env.GUARDIAN_EMAIL!
-    );
-
+    await guardian.enterEmail(process.env.GUARDIAN_EMAIL!);
     await guardian.requestMagicLink();
-
     await guardian.waitForManualTokenVerification();
 
-    await expect(page.url()).toContain(
-        '/guardian/childprofile'
-    );
+    await expect(page).toHaveURL(/guardian\/childprofile/i);
 });
 
 test('Guardian Login - Empty Email', async ({ page }) => {
@@ -27,7 +19,6 @@ test('Guardian Login - Empty Email', async ({ page }) => {
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
-
     await guardian.selectGuardianAccount();
 
     const getMagicLinkBtn = page.getByRole('button', {
@@ -42,9 +33,7 @@ test('Guardian Login - Invalid Email Format', async ({ page }) => {
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
-
     await guardian.selectGuardianAccount();
-
     await guardian.enterEmail('notanemail');
 
     const getMagicLinkBtn = page.getByRole('button', {
@@ -59,11 +48,8 @@ test('Guardian Login - Unregistered Email', async ({ page }) => {
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
-
     await guardian.selectGuardianAccount();
-
     await guardian.enterEmail('unregistered_test_99999@example.com');
-
     await guardian.requestMagicLink();
 
     await expect(

@@ -23,7 +23,7 @@ export default defineConfig({
 
     trace: 'on-first-retry',
 
-    video: 'retain-on-failure',
+    video: 'on',
     
   }
 });
