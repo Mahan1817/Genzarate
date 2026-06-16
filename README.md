@@ -20,5 +20,8 @@ APP_PASSWORD=your_password_here
 # Forgot Password
 
 RECOVERY_EMAIL=your_email_here
-RECOVERY_CODE=your_recovery_code_here //Unique everytime
 NEW_PASSWORD=your_new_password_here
+
+# Guardian Login
+
+GUARDIAN_EMAIL=your_guardian_email_here

@@ -1,34 +1,50 @@
 import { test, expect } from '@playwright/test';
 
 import { LoginPage } from '../pages/LoginPage';
-import { FeedbackPage } from '../pages/FeedbackPage';
-import { validUser } from '../fixtures/testData';
+import { ForgotPasswordPage } from '../pages/ForgotPasswordPage';
 
-test('Submit Feedback Successfully', async ({ page }) => {
+import {
+    validUser,
+    recoveryData
+} from '../fixtures/testData';
+
+test('Reset Password Using OTP / Recovery Code', async ({ page }) => {
 
     const login = new LoginPage(page);
-    const feedback = new FeedbackPage(page);
+    const forgotPassword = new ForgotPasswordPage(page);
 
     await login.goto();
 
-    await login.login(
-        validUser.username,
-        validUser.password
+    await forgotPassword.openForgotPassword();
+
+    await forgotPassword.sendOTP(
+        recoveryData.email
     );
 
-    await feedback.openFeedback();
+    console.log(
+        'OTP has been sent. Enter OTP manually and click Resume.'
+    );
 
-    await feedback.selectTopic();
+    await page.pause();
 
-    await feedback.enterEmail('mk@gmail.com');
+    await forgotPassword.switchToRecoveryCode();
 
-    await feedback.enterMessage("Hey there I'm MK");
+    console.log(
+        'Enter Username, Recovery Code and click Verify manually. Then click Resume.'
+    );
 
-    await expect(
-        page.getByRole('textbox', {
-            name: "Tell us what's on your mind..."
-        })
-    ).toHaveValue("Hey there I'm MK");
+    await page.pause();
 
-    await feedback.sendFeedback();
+    await forgotPassword.resetPassword(
+        recoveryData.newPassword
+    );
+
+    await login.login(
+        validUser.username,
+        recoveryData.newPassword
+    );
+
+    await expect(page).toHaveURL(
+        /dashboard/i
+    );
 });
