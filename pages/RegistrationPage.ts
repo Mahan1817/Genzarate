@@ -40,12 +40,9 @@ export class RegistrationPage {
     }
 
     async acceptTerms() {
-
-        const checkbox = this.page.locator(
-            '.flex-shrink-0'
-        );
-
-        await checkbox.check();
+        await this.page
+            .getByRole('checkbox')
+            .check({ force: true });
     }
 
     async continueRegistration() {
