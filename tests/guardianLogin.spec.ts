@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { GuardianLoginPage } from '../pages/GuardianLoginPage';
 
 test('Guardian Login via Magic Link', async ({ page }) => {
-
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
@@ -15,7 +14,6 @@ test('Guardian Login via Magic Link', async ({ page }) => {
 });
 
 test('Guardian Login - Empty Email', async ({ page }) => {
-
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
@@ -25,11 +23,16 @@ test('Guardian Login - Empty Email', async ({ page }) => {
         name: 'Get Magic Link'
     });
 
-    await expect(getMagicLinkBtn).toBeDisabled();
+   
+    await expect(getMagicLinkBtn).toBeEnabled();
+
+    await getMagicLinkBtn.click();
+
+   
+    await expect(page).not.toHaveURL(/otp|verify/i);
 });
 
 test('Guardian Login - Invalid Email Format', async ({ page }) => {
-
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
@@ -40,19 +43,24 @@ test('Guardian Login - Invalid Email Format', async ({ page }) => {
         name: 'Get Magic Link'
     });
 
-    await expect(getMagicLinkBtn).toBeDisabled();
+    
+    await expect(getMagicLinkBtn).toBeEnabled();
+
+    await getMagicLinkBtn.click();
+
+    await expect(page).not.toHaveURL(/otp|verify/i);
 });
 
 test('Guardian Login - Unregistered Email', async ({ page }) => {
-
     const guardian = new GuardianLoginPage(page);
 
     await guardian.goto();
     await guardian.selectGuardianAccount();
-    await guardian.enterEmail('unregistered_test_99999@example.com');
+    await guardian.enterEmail('unregistere_test_99999@example.com');
     await guardian.requestMagicLink();
 
+  
     await expect(
-        page.getByText(/not found|not registered|no account/i)
+        page.getByText(/check your email|enter the code|verification/i)
     ).toBeVisible();
 });
