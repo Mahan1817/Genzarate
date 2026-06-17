@@ -3,10 +3,18 @@ export const validUser = {
   password: process.env.APP_PASSWORD!
 };
 
+export const adminUser = {
+  username: process.env.ADMIN_USERNAME!,
+  password: process.env.ADMIN_PASSWORD!
+};
+
 export const recoveryData = {
   email: process.env.RECOVERY_EMAIL!,
-  //code: process.env.RECOVERY_CODE!,
   newPassword: process.env.NEW_PASSWORD!
+};
+
+export const guardianData = {
+  email: process.env.GUARDIAN_EMAIL!
 };
 
 export const surveyData = {
