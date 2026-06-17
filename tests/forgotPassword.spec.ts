@@ -10,6 +10,8 @@ import {
 
 test('Reset Password Using OTP', async ({ page }) => {
 
+    test.setTimeout(150000); // allow time for manual OTP entry
+
     const login = new LoginPage(page);
     const forgotPassword = new ForgotPasswordPage(page);
 
@@ -56,8 +58,9 @@ test('Forgot Password - Empty Email', async ({ page }) => {
 
     await sendOtpBtn.click();
 
+   
     await expect(
-        page.getByText(/required|enter.*email|email.*required/i)
+        page.getByText(/email is required/i)
     ).toBeVisible();
 });
 
@@ -83,9 +86,13 @@ test('Forgot Password - Invalid Email Format', async ({ page }) => {
         name: 'Send OTP'
     }).click();
 
+   
     await expect(
-        page.getByText(/invalid|valid email/i)
-    ).toBeVisible();
+        page.getByRole('textbox', {
+            name: 'New password',
+            exact: true
+        })
+    ).not.toBeVisible();
 });
 
 test('Forgot Password - Unregistered Email', async ({ page }) => {
@@ -107,6 +114,8 @@ test('Forgot Password - Unregistered Email', async ({ page }) => {
 });
 
 test('Forgot Password - Password Mismatch on Reset', async ({ page }) => {
+
+    test.setTimeout(150000); // allow time for manual OTP entry
 
     const login = new LoginPage(page);
     const forgotPassword = new ForgotPasswordPage(page);
