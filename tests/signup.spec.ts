@@ -48,7 +48,6 @@ test('Registration - Empty Email', async ({ page }) => {
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
-    // CONFIRMED: button stays enabled even with empty email.
     await expect(continueBtn).toBeEnabled();
 });
 
@@ -66,7 +65,7 @@ test('Registration - Empty Username', async ({ page }) => {
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
-    // CONFIRMED: button stays enabled even with empty username.
+  
     await expect(continueBtn).toBeEnabled();
 });
 
@@ -80,10 +79,7 @@ test('Registration - Empty Password', async ({ page }) => {
         .getByRole('textbox', { name: 'Enter a username' })
         .fill(TestData.randomUsername());
 
-    // Password and confirm password intentionally left empty.
-    // CONFIRMED via screenshot: with password empty, the terms
-    // checkbox section does not render at all, and Continue stays
-    // disabled. acceptTerms() is not applicable in this state.
+   
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
     await expect(continueBtn).toBeDisabled();
@@ -112,7 +108,7 @@ test('Registration - Password Mismatch', async ({ page }) => {
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
-    // CONFIRMED: button stays DISABLED when passwords don't match.
+    
     await expect(continueBtn).toBeDisabled();
 });
 
@@ -130,7 +126,7 @@ test('Registration - Invalid Email Format', async ({ page }) => {
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
-    // CONFIRMED: button stays enabled even with invalid email format.
+    
     await expect(continueBtn).toBeEnabled();
 });
 
