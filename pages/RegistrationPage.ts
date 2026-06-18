@@ -66,7 +66,7 @@ export class RegistrationPage {
             .click();
     }
 
-    async selectInstitute() {
+    async selectInstitute(instituteName: string = 'ABC Private School ABC_PRIVATE_SCHOOL') {
 
         await this.page
             .getByRole('textbox', {
@@ -76,7 +76,8 @@ export class RegistrationPage {
 
         await this.page
             .getByRole('button', {
-                name: 'ABC Private School'
+                name: instituteName,
+                exact: true
             })
             .click();
     }

@@ -65,7 +65,6 @@ test('Registration - Empty Username', async ({ page }) => {
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
-  
     await expect(continueBtn).toBeEnabled();
 });
 
@@ -79,7 +78,6 @@ test('Registration - Empty Password', async ({ page }) => {
         .getByRole('textbox', { name: 'Enter a username' })
         .fill(TestData.randomUsername());
 
-   
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
     await expect(continueBtn).toBeDisabled();
@@ -108,7 +106,6 @@ test('Registration - Password Mismatch', async ({ page }) => {
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
-    
     await expect(continueBtn).toBeDisabled();
 });
 
@@ -126,7 +123,6 @@ test('Registration - Invalid Email Format', async ({ page }) => {
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
 
-    
     await expect(continueBtn).toBeEnabled();
 });
 
