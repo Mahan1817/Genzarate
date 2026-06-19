@@ -32,7 +32,6 @@ export class ForgotPasswordPage {
             'Enter OTP manually in browser and verify it. Waiting 2 minutes...'
         );
 
-        // Wait until New Password field appears
         await this.page.getByRole('textbox', {
             name: 'New password',
             exact: true

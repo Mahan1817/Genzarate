@@ -41,4 +41,24 @@ export class TestData {
   static randomPassword(): string {
       return `Pass@${Date.now()}`;
   }
+
+  static randomSurveyTitle(): string {
+      return `Survey_${this.randomString()}`;
+  }
+
+  static randomSurveyDescription(): string {
+      return `Auto generated survey description ${this.randomString()}`;
+  }
+
+  static randomQuestionText(): string {
+      return `Auto generated question ${this.randomString()}?`;
+  }
+
+  static randomChoice(prefix: string): string {
+      return `${prefix}_${this.randomString()}`;
+  }
+
+  static randomBounzPoints(): string {
+      return String(Math.floor(Math.random() * 10) + 1);
+  }
 }

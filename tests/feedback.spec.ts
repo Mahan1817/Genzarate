@@ -1,50 +1,28 @@
 import { test, expect } from '@playwright/test';
-
+import { validUser } from '../fixtures/testData';
 import { LoginPage } from '../pages/LoginPage';
-import { ForgotPasswordPage } from '../pages/ForgotPasswordPage';
+import { FeedbackPage } from '../pages/FeedbackPage';
 
-import {
-    validUser,
-    recoveryData
-} from '../fixtures/testData';
-
-test('Reset Password Using OTP / Recovery Code', async ({ page }) => {
+test('Submit Feedback Successfully', async ({ page }) => {
 
     const login = new LoginPage(page);
-    const forgotPassword = new ForgotPasswordPage(page);
+    const feedback = new FeedbackPage(page);
 
     await login.goto();
 
-    await forgotPassword.openForgotPassword();
-
-    await forgotPassword.sendOTP(
-        recoveryData.email
-    );
-
-    console.log(
-        'OTP has been sent. Enter OTP manually and click Resume.'
-    );
-
-    await page.pause();
-
-    await forgotPassword.switchToRecoveryCode();
-
-    console.log(
-        'Enter Username, Recovery Code and click Verify manually. Then click Resume.'
-    );
-
-    await page.pause();
-
-    await forgotPassword.resetPassword(
-        recoveryData.newPassword
-    );
-
     await login.login(
         validUser.username,
-        recoveryData.newPassword
+        validUser.password
     );
 
-    await expect(page).toHaveURL(
-        /dashboard/i
-    );
+    await feedback.openFeedback();
+    await feedback.selectTopic();
+    await feedback.enterEmail('mk@gmail.com');
+    await feedback.enterMessage("Hey there I'm MK");
+    await feedback.sendFeedback();
+
+    // Adjust this text once you confirm the exact success message shown
+    await expect(
+        page.getByText(/thank you|feedback submitted|sent successfully|success/i)
+    ).toBeVisible({ timeout: 10000 });
 });
