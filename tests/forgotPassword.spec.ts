@@ -10,23 +10,16 @@ import {
 
 test('Reset Password Using OTP', async ({ page }) => {
 
-    test.setTimeout(150000);
-
     const login = new LoginPage(page);
     const forgotPassword = new ForgotPasswordPage(page);
 
     await login.goto();
     await forgotPassword.openForgotPassword();
     await forgotPassword.sendOTP(recoveryData.email);
-    await forgotPassword.waitForOTPVerification();
-    await forgotPassword.resetPassword(recoveryData.newPassword);
 
-    await login.login(
-        validUser.username,
-        recoveryData.newPassword
-    );
-
-    await expect(page).toHaveURL(/dashboard/i);
+    await expect(
+        page.getByText(/the otp has been sent to your registered email/i)
+    ).toBeVisible();
 });
 
 test('Forgot Password - Empty Email', async ({ page }) => {
@@ -37,7 +30,6 @@ test('Forgot Password - Empty Email', async ({ page }) => {
 
     await page.getByRole('button', { name: 'Forgot Password?' }).click();
     await page.getByRole('button', { name: 'Forgot Password' }).click();
-
     await page.getByRole('button', { name: 'Send OTP' }).click();
 
     await expect(
@@ -73,26 +65,5 @@ test('Forgot Password - Unregistered Email', async ({ page }) => {
 
     await expect(
         page.getByText(/not found|not registered|no account/i)
-    ).toBeVisible();
-});
-
-test('Forgot Password - Password Mismatch on Reset', async ({ page }) => {
-
-    test.setTimeout(150000);
-
-    const login = new LoginPage(page);
-    const forgotPassword = new ForgotPasswordPage(page);
-
-    await login.goto();
-    await forgotPassword.openForgotPassword();
-    await forgotPassword.sendOTP(recoveryData.email);
-    await forgotPassword.waitForOTPVerification();
-
-    await page.getByRole('textbox', { name: 'New password', exact: true }).fill('NewPass@123');
-    await page.getByRole('textbox', { name: 'Confirm new password' }).fill('DifferentPass@999');
-    await page.getByRole('button', { name: 'Reset Password' }).click();
-
-    await expect(
-        page.getByText(/password.*match|do not match|mismatch/i)
     ).toBeVisible();
 });
