@@ -35,7 +35,6 @@ test('TC01 Student Registration Flow', async ({ page }) => {
 });
 
 test('Registration - Empty Email', async ({ page }) => {
-
     const registration = new RegistrationPage(page);
 
     await registration.enterCredentials(
@@ -47,8 +46,11 @@ test('Registration - Empty Email', async ({ page }) => {
     await registration.acceptTerms();
 
     const continueBtn = page.getByRole('button', { name: 'Continue' });
+    await continueBtn.click();
 
-    await expect(continueBtn).toBeEnabled();
+    // Assert on the actual validation feedback instead of button state
+    await expect(page.getByText(/email is required/i)).toBeVisible();
+    // or: assert you're still on the same step / URL didn't change
 });
 
 test('Registration - Empty Username', async ({ page }) => {
