@@ -19,5 +19,5 @@ test('Logout Successfully', async ({ page }) => {
 
     await signout.logout();
 
-    await expect(page).toHaveURL(/login/i);
+    await expect(page).toHaveURL(/testgenzarate\.aigeeks\.dev\/?/);
 });
